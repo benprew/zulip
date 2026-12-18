@@ -49,6 +49,13 @@ procname-prefix-spaced=zulip-django
 # Longest response allowed, in seconds, before killing the worker
 harakiri=55
 
+# Log only the requests that have a 5xx response or take 3 seconds or
+# more.  Each request also has a line in the nginx access.log and in
+# server.log.
+disable-logging=true
+log-5xx=true
+log-slow=3000
+
 
 
 # Default buffer for client HTTP headers is 4k, and nginx gets a 502
