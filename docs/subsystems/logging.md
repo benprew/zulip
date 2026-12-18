@@ -73,9 +73,8 @@ hook][sentry-deploy-hook].
 them so that `logging.exception` and `logging.error` get emailed to
 the server maintainer, while `logging.warning` will just appear in
 `/var/log/zulip/errors.log`. Lower log levels just appear in the main
-server log (as well as in the log for corresponding process, be it
-`django.log` for the main Django processes or the appropriate
-`events_*` log file for a queue worker).
+server log (as well as in the appropriate `events_*` log file for a
+queue worker).
 
 #### Backend logging format
 

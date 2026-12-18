@@ -181,6 +181,10 @@ if len(sys.argv) > 2 and sys.argv[0].endswith("manage.py") and sys.argv[1] == "p
 else:
     IS_WORKER = False
 
+# Detect whether we're running in uWSGI; this impacts the logging configuration.
+# uWSGI adds its "uwsgi" module before it loads the application.
+RUNNING_IN_UWSGI = "uwsgi" in sys.modules
+
 # This should primarily be used to customize error messages
 RUNNING_IN_DOCKER = os.path.exists("/.dockerenv")
 
@@ -794,7 +798,9 @@ else:
 
 DEFAULT_ZULIP_HANDLERS = [
     *(["mail_admins"] if ERROR_REPORTING else []),
-    "console",
+    # In uWSGI, console output goes to django.log. That output is a
+    # copy of the lines in FILE_LOG_PATH.
+    *(["console"] if not RUNNING_IN_UWSGI else []),
     "file",
     "errors_file",
 ]
